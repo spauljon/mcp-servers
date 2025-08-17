@@ -1,0 +1,16 @@
+services:
+  oracle23ai:
+    image: container-registry.oracle.com/database/free:23.7.0.0-arm64
+    container_name: oracle-23ai
+    ports:
+      - "1521:1521"
+      - "5500:5500"
+    environment:
+      - ORACLE_PWD=${ORACLE_23ai_PWD}
+      - ORACLE_CHARACTERSET=AL32UTF8
+    volumes:
+      - compose_oracle_data:/opt/oracle/oradata
+      - ./../../../src/db/oracle:/opt/fhir
+volumes:
+  compose_oracle_data:
+    external: true

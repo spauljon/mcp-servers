@@ -1,0 +1,13 @@
+services:
+  hapi:
+    image: smart-pgd-fhir-service:2.1-static
+    container_name: hapi
+    deploy:
+      resources:
+        limits:
+          memory: 3G
+    ports:
+      - "8080:8080"
+      - "8010:8010"
+    volumes:
+      - ../my:/app/docker/my
