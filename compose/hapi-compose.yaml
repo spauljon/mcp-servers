@@ -6,6 +6,8 @@ services:
       resources:
         limits:
           memory: 3G
+    depends_on:
+      - oracle23ai
     ports:
       - "8080:8080"
       - "8010:8010"

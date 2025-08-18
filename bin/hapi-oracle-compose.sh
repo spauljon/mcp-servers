@@ -3,7 +3,7 @@
 source "$(dirname "$0")/prologue.sh"
 
 # shellcheck disable=SC2154
-docker compose --env-file "${compose_dir}/../my/oracle.compose.env" \
+COMPOSE_IGNORE_ORPHANS=true docker compose --env-file "${compose_dir}/../my/oracle.compose.env" \
     -f "${compose_dir}"/hapi-compose.yaml  \
     -f "${compose_dir}"/sba-compose.yaml  \
     -f "${compose_dir}"/oracle-compose.yaml "$@"
