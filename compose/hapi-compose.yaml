@@ -12,4 +12,4 @@ services:
       - "8080:8080"
       - "8010:8010"
     volumes:
-      - ../my:/app/docker/my
+      - ../config:/app/docker/my

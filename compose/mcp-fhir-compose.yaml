@@ -3,5 +3,12 @@ services:
     image: local/mcp-fhir:0.1
     container_name: mcp-fhir
     ports: ["8070:8080"]
+    secrets:
+      - source: jwt_private_key
+        target: /run/secrets/jwt-private-key.pem
     environment:
       FHIR_BASE_URL: "http://hapi:8080/smart-pgd-fhir/v2"
+      SECRETS_DIR: "/run/secrets"
+secrets:
+  jwt_private_key:
+    file: ../secrets/jwt-private-key.pem

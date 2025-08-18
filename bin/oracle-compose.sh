@@ -4,7 +4,7 @@ set -x
 source "$(dirname "$0")/prologue.sh"
 
 # shellcheck disable=SC2154
-g_env_file="${base_dir}/my/oracle.compose.env"
+g_env_file="${base_dir}/secrets/oracle.compose.env"
 
 #############################################
 ##  functions
