@@ -9,6 +9,8 @@ services:
     environment:
       FHIR_BASE_URL: "http://hapi:8080/smart-pgd-fhir/v2"
       SECRETS_DIR: "/run/secrets"
+      MCP_ENABLE_JSON: true
+
 secrets:
   jwt_private_key:
     file: ../secrets/jwt-private-key.pem
